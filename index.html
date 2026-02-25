@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carreras Universitarias - Consultar Ofertas Acad&eacute;micas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <h1 class="header__title">Explorador de Carreras Universitarias</h1>
+                <p class="header__subtitle">Descubre las mejores opciones acad&eacute;micas en Costa Rica</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar__menu">
+                <li><a href="index.html" class="navbar__link navbar__link--active">Buscar Carreras</a></li>
+                <li><a href="comparar.html" class="navbar__link">Comparar Carreras</a></li>
+                <li><a href="carreras-por-universidad.html" class="navbar__link">Ver por Universidad</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Search Section -->
+            <section class="search-section">
+                <h2 class="search-section__title">Buscar y Filtrar Carreras</h2>
+                
+                <div class="search-filters">
+                    <!-- Text Search -->
+                    <div class="search-filters__group">
+                        <label for="searchInput" class="search-filters__label">Buscar por nombre de carrera:</label>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-filters__input" 
+                            placeholder="Ej: Ingenier&iacute;a, Administraci&oacute;n, Medicina..."
+                            aria-label="Buscar carreras por nombre"
+                        >
+                    </div>
+
+                    <!-- University Filter -->
+                    <div class="search-filters__group">
+                        <label for="universityFilter" class="search-filters__label">Filtrar por Universidad:</label>
+                        <select id="universityFilter" class="search-filters__select" aria-label="Filtrar por universidad">
+                            <option value="">Todas las universidades</option>
+                            <option value="UCR">Universidad de Costa Rica (UCR)</option>
+                            <option value="UNA">Universidad Nacional (UNA)</option>
+                            <option value="TEC">Tecnol&oacute;gico de Costa Rica (TEC)</option>
+                            <option value="UNED">Universidad Estatal a Distancia (UNED)</option>
+                            <option value="UTN">Universidad T&eacute;cnica Nacional (UTN)</option>
+                            <option value="CUC">Colegio Universitario de Cartago (CUC)</option>
+                            <option value="ULatina">Universidad Latina (ULatina)</option>
+                            <option value="ULACIT">Universidad Latinoamericana de Ciencia y Tecnolog&iacute;a (ULACIT)</option>
+                            <option value="UAM">Universidad Americana (UAM)</option>
+                            <option value="Fid&eacute;litas">Universidad Fid&eacute;litas (Fid&eacute;litas)</option>
+                            <option value="Hispanoamericana">Universidad Hispanoamericana (Hispanoamericana)</option>
+                        </select>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="search-filters__group">
+                        <label for="categoryFilter" class="search-filters__label">Filtrar por Categor&iacute;a:</label>
+                        <select id="categoryFilter" class="search-filters__select" aria-label="Filtrar por categor&iacute;a">
+                            <option value="">Todas las categor&iacute;as</option>
+                        </select>
+                    </div>
+
+                    <!-- Type Filter -->
+                    <div class="search-filters__group">
+                        <label for="typeFilter" class="search-filters__label">Filtrar por Tipo:</label>
+                        <select id="typeFilter" class="search-filters__select" aria-label="Filtrar por tipo de instituci&oacute;n">
+                            <option value="">Ambos tipos</option>
+                            <option value="P&uacute;blica">P&uacute;blica</option>
+                            <option value="Privada">Privada</option>
+                        </select>
+                    </div>
+
+                    <!-- Clear Filters Button -->
+                    <button id="clearFilters" class="btn btn--secondary" aria-label="Limpiar todos los filtros">
+                        Limpiar Filtros
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Info -->
+            <section class="results-info">
+                <p class="results-info__text">
+                    Se encontraron <span id="resultsCount" class="results-info__count">0</span> carreras
+                </p>
+                <div class="pagination-controls">
+                    <label for="itemsPerPage" class="pagination-controls__label">Mostrar por p&aacute;gina:</label>
+                    <select id="itemsPerPage" class="pagination-controls__select" aria-label="Elementos por p&aacute;gina">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Results Container -->
+            <section class="results" id="resultsContainer">
+                <div class="loading" id="loadingSpinner">
+                    <p>Cargando carreras...</p>
+                </div>
+            </section>
+
+            <!-- Pagination -->
+            <section class="pagination" id="paginationContainer">
+                <button class="btn btn--pagination" id="prevPage" aria-label="P&aacute;gina anterior">
+                    ← Anterior
+                </button>
+                <span class="pagination__info" id="pageInfo"></span>
+                <button class="btn btn--pagination" id="nextPage" aria-label="P&aacute;gina siguiente">
+                    Siguiente →
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for Career Details -->
+    <div id="detailsModal" class="modal" aria-hidden="true">
+        <div class="modal__content">
+            <button class="modal__close" id="closeModal" aria-label="Cerrar detalles">&times;</button>
+            <div id="modalBody" class="modal__body"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <p class="footer__text">&copy; 2026 Explorador de Carreras Universitarias. Todos los derechos reservados.</p>
+                <p class="footer__text">Datos actualizados desde el cat&aacute;logo de universidades de Costa Rica</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

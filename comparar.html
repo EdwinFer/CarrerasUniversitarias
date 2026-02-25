@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparar Carreras - Explorador de Carreras Universitarias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <h1 class="header__title">Comparar Carreras Universitarias</h1>
+                <p class="header__subtitle">Analiza y compara programas acad&eacute;micos de diferentes universidades</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar__menu">
+                <li><a href="index.html" class="navbar__link">Buscar Carreras</a></li>
+                <li><a href="comparar.html" class="navbar__link navbar__link--active">Comparar Carreras</a></li>
+                <li><a href="carreras-por-universidad.html" class="navbar__link">Ver por Universidad</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Selection Section -->
+            <section class="search-section">
+                <h2 class="search-section__title">Selecciona Carreras para Comparar</h2>
+                
+                <div class="search-filters">
+                    <!-- Career Selection 1 -->
+                    <div class="search-filters__group">
+                        <label for="searchCareer1" class="search-filters__label">Primera Carrera:</label>
+                        <input 
+                            type="text" 
+                            id="searchCareer1" 
+                            class="search-filters__input" 
+                            placeholder="Buscar carrera..."
+                            aria-label="Buscar en la primera carrera"
+                        >
+                        <select id="career1Select" class="search-filters__select" aria-label="Selecciona la primera carrera">
+                            <option value="">-- Selecciona una carrera --</option>
+                        </select>
+                    </div>
+
+                    <!-- Career Selection 2 -->
+                    <div class="search-filters__group">
+                        <label for="searchCareer2" class="search-filters__label">Segunda Carrera:</label>
+                        <input 
+                            type="text" 
+                            id="searchCareer2" 
+                            class="search-filters__input" 
+                            placeholder="Buscar carrera..."
+                            aria-label="Buscar en la segunda carrera"
+                        >
+                        <select id="career2Select" class="search-filters__select" aria-label="Selecciona la segunda carrera">
+                            <option value="">-- Selecciona una carrera --</option>
+                        </select>
+                    </div>
+
+                    <!-- Career Selection 3 -->
+                    <div class="search-filters__group">
+                        <label for="searchCareer3" class="search-filters__label">Tercera Carrera (opcional):</label>
+                        <input 
+                            type="text" 
+                            id="searchCareer3" 
+                            class="search-filters__input" 
+                            placeholder="Buscar carrera..."
+                            aria-label="Buscar en la tercera carrera"
+                        >
+                        <select id="career3Select" class="search-filters__select" aria-label="Selecciona la tercera carrera">
+                            <option value="">-- Selecciona una carrera --</option>
+                        </select>
+                    </div>
+
+                    <!-- Comparison Button -->
+                    <button id="compareBtn" class="btn btn--primary" aria-label="Comparar carreras seleccionadas">
+                        Comparar Carreras
+                    </button>
+                </div>
+            </section>
+
+            <!-- Comparison Table Container -->
+            <section id="comparisonContainer" class="comparison-container hidden">
+                <div id="comparisonTableContent"></div>
+            </section>
+
+            <!-- Initial Message -->
+            <section id="initialMessage" class="empty-state">
+                <div class="empty-state__icon">🔍</div>
+                <h3 class="empty-state__title">Selecciona carreras para comparar</h3>
+                <p class="empty-state__text">
+                    Elige 2 o 3 carreras del menú superior para ver una comparación detallada de sus programas académicos,
+                    universidades y planes de estudio.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <p class="footer__text">&copy; 2026 Explorador de Carreras Universitarias. Todos los derechos reservados.</p>
+                <p class="footer__text">Datos actualizados desde el cat&aacute;logo de universidades de Costa Rica</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="comparar.js"></script>
+</body>
+</html>

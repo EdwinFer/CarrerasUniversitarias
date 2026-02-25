@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carreras por Universidad - Explorador de Carreras Universitarias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <h1 class="header__title">Carreras por Universidad</h1>
+                <p class="header__subtitle">Explora todas las carreras disponibles en cada instituci&oacute;n acad&eacute;mica</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar__menu">
+                <li><a href="index.html" class="navbar__link">Buscar Carreras</a></li>
+                <li><a href="comparar.html" class="navbar__link">Comparar Carreras</a></li>
+                <li><a href="carreras-por-universidad.html" class="navbar__link navbar__link--active">Ver por Universidad</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- University Selection Section -->
+            <section class="search-section">
+                <h2 class="search-section__title">Selecciona una Universidad</h2>
+                
+                <div class="search-filters">
+                    <div class="search-filters__group">
+                        <label for="universitySelect" class="search-filters__label">Elige la universidad:</label>
+                        <select id="universitySelect" class="search-filters__select" aria-label="Selecciona una universidad">
+                            <option value="">-- Selecciona una universidad --</option>
+                            <option value="UCR">Universidad de Costa Rica (UCR)</option>
+                            <option value="UNA">Universidad Nacional (UNA)</option>
+                            <option value="TEC">Tecnol&oacute;gico de Costa Rica (TEC)</option>
+                            <option value="UNED">Universidad Estatal a Distancia (UNED)</option>
+                            <option value="UTN">Universidad T&eacute;cnica Nacional (UTN)</option>
+                            <option value="CUC">Colegio Universitario de Cartago (CUC)</option>
+                            <option value="ULatina">Universidad Latina (ULatina)</option>
+                            <option value="ULACIT">Universidad Latinoamericana de Ciencia y Tecnolog&iacute;a (ULACIT)</option>
+                            <option value="UAM">Universidad Americana (UAM)</option>
+                            <option value="Fid&eacute;litas">Universidad Fid&eacute;litas (Fid&eacute;litas)</option>
+                            <option value="Hispanoamericana">Universidad Hispanoamericana (Hispanoamericana)</option>
+                        </select>
+                    </div>
+
+                    <button id="viewButton" class="btn btn--primary" aria-label="Ver carreras de la universidad seleccionada">
+                        Ver Carreras
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="hidden">
+                <div class="results-info">
+                    <p class="results-info__text">
+                        Se encontraron <span id="careerCount" class="results-info__count">0</span> carreras en <span id="universityName" style="font-weight: 700; color: var(--color-primary);"></span>
+                    </p>
+                </div>
+
+                <!-- Categories Container -->
+                <div id="categoriesContainer" style="display: grid; gap: var(--spacing-xl); margin-bottom: var(--spacing-2xl);"></div>
+            </section>
+
+            <!-- Initial Message -->
+            <section id="initialMessage" class="empty-state">
+                <div class="empty-state__icon">🏫</div>
+                <h3 class="empty-state__title">Selecciona una universidad</h3>
+                <p class="empty-state__text">
+                    Elige una instituci&oacute;n acad&eacute;mica para ver todas las carreras disponibles, 
+                    organizadas por categor&iacute;a o &aacute;rea de estudio.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <p class="footer__text">&copy; 2026 Explorador de Carreras Universitarias. Todos los derechos reservados.</p>
+                <p class="footer__text">Datos actualizados desde el cat&aacute;logo de universidades de Costa Rica</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="carreras-por-universidad.js"></script>
+</body>
+</html>
